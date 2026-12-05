@@ -3,21 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Productos - Mi Proyecto</title>
+    <title>Productos - Off.</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
+    <script defer src="../js/data.js"></script>
+    <script defer src="../js/storage.js"></script>
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/productos.js"></script>
 </head>
-<body>
+<body data-base-path="../">
 
     <header>
-         <div class="logo"><img src="../assets/logo.png" alt="Logo"></div>
-        <nav>
+        <a href="../index.html" class="logo">
+            <img src="../assets/logo.png" alt="Logo Off">
+        </a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+            ☰
+        </button>
+        <nav id="main-nav" aria-label="Navegación principal">
             <ul>
                 <li><a href="../index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
+                <li><a href="productos.html" class="active" aria-current="page">Productos</a></li>
                 <li><a href="resenas.html">Reseñas</a></li>
                 <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
+                <li>
+                    <a href="carrito.html" class="cart-link">
+                        Carrito <span id="cart-count" class="cart-badge">0</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -25,33 +39,31 @@
     <main>
         <section id="productos">
             <h2>Nuestros Productos</h2>
-            <div class="products-container">
-                <div class="card">
-                    <img src="https://picsum.photos/300/200?random=1" alt="Producto 1">
-                    <h3>Producto 1</h3>
-                    <p>Descripción breve del producto.</p>
-                </div>
-                <div class="card">
-                    <img src="https://picsum.photos/300/200?random=2" alt="Producto 2">
-                    <h3>Producto 2</h3>
-                    <p>Descripción breve del producto.</p>
-                </div>
-                <div class="card">
-                    <img src="https://picsum.photos/300/200?random=3" alt="Producto 3">
-                    <h3>Producto 3</h3>
-                    <p>Descripción breve del producto.</p>
-                </div>
-                <div class="card">
-                    <img src="https://picsum.photos/300/200?random=4" alt="Producto 4">
-                    <h3>Producto 4</h3>
-                    <p>Descripción breve del producto.</p>
+
+            <div class="catalog-toolbar" aria-label="Filtros de productos">
+                <div id="category-filters" class="filter-buttons" role="group" aria-label="Filtrar por categoría"></div>
+
+                <div class="catalog-controls">
+                    <label for="product-search" class="sr-only">Buscar productos</label>
+                    <input type="search" id="product-search" class="search-input" placeholder="Buscar producto...">
+
+                    <label for="product-sort" class="sr-only">Ordenar productos</label>
+                    <select id="product-sort" class="sort-select">
+                        <option value="destacados">Orden: Destacados</option>
+                        <option value="precio-asc">Menor precio</option>
+                        <option value="precio-desc">Mayor precio</option>
+                        <option value="nombre">Nombre (A-Z)</option>
+                    </select>
                 </div>
             </div>
+
+            <p id="products-count" class="results-count" aria-live="polite"></p>
+            <div id="products-container" class="products-container"></div>
         </section>
     </main>
 
-   <footer>
-        <p>&copy; 2026 Mi Proyecto -Todos los derechos reservados.</p>
+    <footer>
+        <p>&copy; 2026 Off. - Todos los derechos reservados.</p>
     </footer>
 
 </body>

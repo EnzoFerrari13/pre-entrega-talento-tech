@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Off.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script defer src="../js/data.js"></script>
+    <script defer src="../js/storage.js"></script>
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/carrito.js"></script>
+</head>
+<body data-base-path="../">
+
+    <header>
+        <a href="../index.html" class="logo">
+            <img src="../assets/logo.png" alt="Logo Off">
+        </a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+            ☰
+        </button>
+        <nav id="main-nav" aria-label="Navegación principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="resenas.html">Reseñas</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li>
+                    <a href="carrito.html" class="cart-link active" aria-current="page">
+                        Carrito <span id="cart-count" class="cart-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="carrito" class="cart-section">
+            <h2>Tu Carrito de Compras</h2>
+            <p id="cart-feedback" aria-live="polite"></p>
+
+            <div class="cart-layout">
+                <div id="cart-items" class="cart-items"></div>
+
+                <aside id="cart-summary" class="cart-summary" aria-label="Resumen de compra">
+                    <h3>Resumen del pedido</h3>
+                    <div class="summary-row">
+                        <span>Productos:</span>
+                        <strong id="cart-total-items">0</strong>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total:</span>
+                        <strong id="cart-subtotal">$0</strong>
+                    </div>
+                    <button type="button" id="checkout-btn" class="btn-checkout">Finalizar compra</button>
+                    <button type="button" id="clear-cart-btn" class="btn-clear">Vaciar carrito</button>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Off. - Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
